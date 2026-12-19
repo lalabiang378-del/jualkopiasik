@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100d1e">
+<title>Verifikasi Usia 18+</title>
+<style>
+:root{color-scheme:dark;--bg:#100d1e;--text:#f8f5ff;--muted:#bcb6cf;--accent:#ab85ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:radial-gradient(ellipse at 12% 14%,#49286d 0%,transparent 36%),radial-gradient(ellipse at 86% 90%,#322767 0%,transparent 39%),#100d1e;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(transparent 95%,#c7affe0b 95%),linear-gradient(90deg,transparent 95%,#c7affe0b 95%);background-size:42px 42px;mask-image:radial-gradient(ellipse,#000,transparent 85%)}
+.card{position:relative;display:grid;grid-template-columns:.94fr 1.18fr;width:min(940px,100%);border:1px solid #aa8ae14d;border-radius:28px;overflow:hidden;box-shadow:0 28px 100px #090610b0;background:#17132ae8;isolation:isolate}
+.art{min-height:425px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 49%,#7354c147 0%,transparent 47%),linear-gradient(145deg,#201538,#100e24 65%,#1c1540);border-right:1px solid #ad8de638}
+.art::before,.art::after{content:"";position:absolute;width:340px;height:340px;border:1px solid #bda4ff30;border-radius:50%;pointer-events:none;box-shadow:0 0 36px #8061da1c}
+.art::after{width:254px;height:254px;border:1px dashed #bda4ff40;transform:rotate(-25deg)}
+.orbit{position:absolute;width:292px;height:118px;border:1px solid #b99aff52;transform:rotate(-35deg);border-radius:50%;box-shadow:0 0 20px #ac8dff24}
+.orbit.second{transform:rotate(50deg);opacity:.55}
+.age{position:relative;z-index:1;width:185px;height:185px;display:grid;place-items:center;border-radius:50%;font-size:71px;font-weight:800;letter-spacing:-6px;color:#fff;background:radial-gradient(circle at 30% 15%,#9d76fa,#5736a0 42%,#241b4c 100%);border:1px solid #e0c8ff;box-shadow:0 0 0 10px #aa86ff14,0 0 55px #a17afc60,inset 0 0 24px #e4d5ff34;text-shadow:0 3px 12px #302066}
+.age span{transform:translateX(-4px)}
+.content{padding:56px 48px;align-self:center}
+.eyebrow{display:flex;align-items:center;gap:8px;margin:0 0 14px;color:#c3a8ff;text-transform:uppercase;letter-spacing:.15em;font-size:12px;font-weight:700}
+.eyebrow:before{content:"";width:14px;height:2px;background:#c3a8ff;box-shadow:0 0 12px #ae84ff}
+h1{font-size:clamp(30px,4vw,42px);line-height:1.12;letter-spacing:-.045em;margin:0 0 16px}
+p{margin:0 0 32px;color:var(--muted);font-size:17px;line-height:1.6}
+.actions{display:grid;gap:12px}
+button{min-height:56px;width:100%;padding:15px 18px;font:700 15px/1.4 system-ui,sans-serif;border-radius:12px;cursor:pointer;transition:transform .18s,filter .18s,box-shadow .18s}
+button:hover{transform:translateY(-2px);filter:brightness(1.12)}
+button:active{transform:translateY(1px)}
+button:focus-visible{outline:3px solid #f0ddff;outline-offset:4px}
+.yes{background:linear-gradient(110deg,#a78bfa,#7b50e7 70%,#6334cd);border:1px solid #cdb1ff;color:#fff;box-shadow:0 8px 28px #6d44d94d}
+.no{background:#ffffff06;border:1px solid #c3b9e549;color:#ded6ef}
+[hidden]{display:none!important}
+@media(max-width:720px){body{padding:18px}.card{grid-template-columns:1fr;max-width:470px;border-radius:24px}.art{min-height:215px;border-right:0;border-bottom:1px solid #ad8de638}.art::before{width:238px;height:238px}.art::after{width:185px;height:185px}.age{width:124px;height:124px;font-size:48px;letter-spacing:-4px}.orbit{width:207px;height:79px}.content{padding:30px 24px 32px;text-align:center}.eyebrow{justify-content:center}h1{font-size:32px}p{margin-bottom:24px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="art" aria-hidden="true">
+    <div class="orbit"></div><div class="orbit second"></div>
+    <div class="age"><span>18+</span></div>
+  </div>
+  <section class="content" aria-labelledby="heading">
+    <div id="gate">
+      <div class="eyebrow">Akses 18+</div>
+      <h1 id="heading">Verifikasi Usia</h1>
+      <p>Apakah usia Anda 18 tahun atau lebih?</p>
+      <div class="actions">
+        <button class="yes" id="yes">Ya, saya berusia 18 tahun atau lebih</button>
+        <button class="no" id="no">Tidak</button>
+      </div>
+    </div>
+    <div id="denied" hidden aria-live="polite">
+      <h1 id="deniedTitle" tabindex="-1">Akses dibatasi</h1>
+      <p>Anda harus berusia minimal 18 tahun untuk melanjutkan.</p>
+      <button class="no" id="back">Kembali</button>
+    </div>
+  </section>
+</main>
+<script>
+const destination = 'https://watakadsnih.com/register';
+const gate = document.getElementById('gate');
+const denied = document.getElementById('denied');
+const section = document.querySelector('.content');
+document.getElementById('yes').addEventListener('click',()=>window.location.assign(destination));
+document.getElementById('no').addEventListener('click',()=>{
+  gate.hidden=true; denied.hidden=false;
+  section.setAttribute('aria-labelledby','deniedTitle');
+  document.getElementById('deniedTitle').focus();
+});
+document.getElementById('back').addEventListener('click',()=>{
+  denied.hidden=true; gate.hidden=false;
+  section.setAttribute('aria-labelledby','heading');
+  document.getElementById('yes').focus();
+});
+</script>
+</body>
+</html>
